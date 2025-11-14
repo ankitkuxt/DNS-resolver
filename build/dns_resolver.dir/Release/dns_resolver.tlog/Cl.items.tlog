@@ -1,0 +1,5 @@
+D:\dns-resolver\src\main.cpp;D:\dns-resolver\build\dns_resolver.dir\Release\main.obj
+D:\dns-resolver\src\dns_resolver.cpp;D:\dns-resolver\build\dns_resolver.dir\Release\dns_resolver.obj
+D:\dns-resolver\src\query_handler.cpp;D:\dns-resolver\build\dns_resolver.dir\Release\query_handler.obj
+D:\dns-resolver\src\cache.cpp;D:\dns-resolver\build\dns_resolver.dir\Release\cache.obj
+D:\dns-resolver\src\recursive_resolver.cpp;D:\dns-resolver\build\dns_resolver.dir\Release\recursive_resolver.obj

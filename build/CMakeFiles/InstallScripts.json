@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/dns-resolver/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

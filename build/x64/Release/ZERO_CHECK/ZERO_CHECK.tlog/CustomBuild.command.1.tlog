@@ -1,0 +1,10 @@
+^D:\DNS-RESOLVER\BUILD\CMAKEFILES\6463982D4A965F904E5E10572EEEE3C2\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/dns-resolver -BD:/dns-resolver/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/dns-resolver/build/dns_resolver.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

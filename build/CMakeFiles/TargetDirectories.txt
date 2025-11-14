@@ -1,0 +1,4 @@
+D:/dns-resolver/build/CMakeFiles/dns_resolver.dir
+D:/dns-resolver/build/CMakeFiles/dns_test.dir
+D:/dns-resolver/build/CMakeFiles/edit_cache.dir
+D:/dns-resolver/build/CMakeFiles/rebuild_cache.dir

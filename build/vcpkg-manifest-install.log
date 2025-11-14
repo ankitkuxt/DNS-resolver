@@ -1,0 +1,15 @@
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.37.32822/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+  * pcre2[core,jit,platform-default-features]:x64-windows@10.47
+    poco:x64-windows@1.14.1#2
+  * utf8proc:x64-windows@2.11.0
+  * vcpkg-cmake:x64-windows@2024-04-23
+  * vcpkg-cmake-config:x64-windows@2024-05-23
+  * zlib:x64-windows@1.3.1
+The package poco is compatible with built-in CMake targets:
+
+    find_package(Poco REQUIRED [COMPONENTS <libs>...])
+    target_link_libraries(main PRIVATE Poco::<libs>)
+
+All requested installations completed successfully in: 978 us

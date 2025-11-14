@@ -1,0 +1,8 @@
+{
+    "name": "dns-resolver",
+    "version": "1.0.0",
+    "description": "A C++ DNS Resolver using Poco Libraries",
+    "dependencies": [
+        "poco"
+    ]
+}
