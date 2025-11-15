@@ -17,7 +17,7 @@ using namespace Poco::Net;
 namespace dns_resolver {
     RecursiveResolver::RecursiveResolver()
         : maxQueries(10), queryTimeout(5000) {
-            std::cout << "[RECURSIVE] Initialized with maxQueries=" << maxQueries
+            std::cout << "Recursive Initialized with maxQueries=" << maxQueries
                         << ", timeout=" << queryTimeout << "ms" << std::endl;
         }
 
@@ -39,12 +39,13 @@ namespace dns_resolver {
         }
 
         ResolutionResult RecursiveResolver::resolveRecursive(const std::string& domain, uint16_t queryType) {
-            std::cout << "\n[RECURSIVE] Starting recursive resolution for: " << domain << std::endl;
-            std::cout << "[RECURSIVE] Query type:" << (queryType == 1 ? "A (IPV4)" :
+            std::cout <<"\n\nRECURSIVE" << std::endl;
+            std::cout << "\nStarting recursive resolution for: " << domain << std::endl;
+            std::cout << "Query type:" << (queryType == 1 ? "A (IPV4)" :
             (queryType == 28 ? "AAAA (IPV6)" : std::to_string(queryType))) << std::endl;
 
             std::string rootServer = ROOT_NAMESERVERS[0];
-            std::cout << "[RECURSIVE] Starting query at root server:" << rootServer << std::endl;
+            std::cout << "Starting query at root server:" << rootServer << std::endl;
 
             return recursiveLookup(domain, queryType, rootServer, 0);
         }

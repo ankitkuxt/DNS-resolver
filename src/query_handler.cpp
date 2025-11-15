@@ -19,8 +19,8 @@ namespace dns_resolver {
         uint16_t flags;
         uint16_t qdcount;
         uint16_t ancount;
-        uint16_t nscount;  //Number of authority records
-        uint16_t arcount;  //Number of additional records
+        uint16_t nscount;  
+        uint16_t arcount;  
     };
 
     #pragma pack(pop)

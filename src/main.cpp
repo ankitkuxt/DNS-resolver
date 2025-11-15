@@ -6,22 +6,6 @@
 
 using namespace dns_resolver;
 
-// void printResults(const std::string& domain, const std::vector<std::string>& results) {
-//     std::cout << "\n" << std::string(50, '=') << std::endl;
-//     std::cout << "Domain: " << domain << std::endl;
-//     std::cout << std::string(50, '=') << std::endl;
-    
-//     if (results.empty()) {
-//         std::cout << "ERROR: No IP addresses found!" << std::endl;
-//     } else {
-//         std::cout << "Resolved IP Address(es):" << std::endl;
-//         for (size_t i = 0; i < results.size(); ++i) {
-//             std::cout << "  [" << (i + 1) << "] " << results[i] << std::endl;
-//         }
-//     }
-//     std::cout << std::string(50, '=') << std::endl;
-// }
-
 void printResolutionResult(const std::string& domain, const ResolutionResult& result) {
     std::cout << "\n" << std::string(70, '=') << std::endl;
     std::cout << "RECURSIVE RESOLUTION RESULT" << std::endl;
@@ -55,18 +39,14 @@ void printCacheStats(const DNSResolver& resolver){
 }
 
 int main() {
-    std::cout << "\n╔══════════════════════════════════════════════╗" << std::endl;
-    std::cout << "║   DNS Resolver - Day 4 Testing                 ║" << std::endl;
-    std::cout << "║   Query Handling with Poco Libraries           ║" << std::endl;
-    std::cout << "╚══════════════════════════════════════════════╝\n" << std::endl;
+    std::cout << "QUERY HANDLING WITH POCO LIBRARIES" << std::endl;
 
     DNSResolver resolver(100);
 
     std::cout << "\n" << std::string(70, '=') << std::endl;
-    std::cout << "TEST 1: Simple Recursive Queries" << std::endl;
+    std::cout << "Simple Recursive Queries" << std::endl;
     std::cout << std::string(70, '=') << std::endl;
 
-    // Test cases
     std::vector<std::string> testDomains = {
         "www.google.com",
         "www.github.com",
@@ -75,19 +55,8 @@ int main() {
         "localhost"
     };
 
-    std::cout << "\n--- Testing Standard DNS Resolution (A Records) ---\n" << std::endl;
-    
-    // for (const auto& domain : testDomains) {
-    //     try {
-    //         std::vector<std::string> results = resolver.resolve(domain);
-    //         printResults(domain, results);
-    //     } catch (const std::exception& ex) {
-    //         std::cout << "Exception: " << ex.what() << std::endl;
-    //     }
-
-    //     std::this_thread::sleep_for(std::chrono::milliseconds(500));
-    // }
-    
+    std::cout << "\nTesting Standard DNS Resolution (A Records)\n" << std::endl;
+  
     for (const auto& domain : testDomains) {
         try {
             auto start = std::chrono::high_resolution_clock::now();
@@ -109,23 +78,6 @@ int main() {
     std::cout << "\n\n" << std::string(70, '=') << std::endl;
     std::cout << "MultiLevel Domain Resolution" << std::endl;
     std::cout << std::string(70, '=') << std::endl;
-    
-    
-    // for (const auto& domain : testDomains) {
-    //     try {
-    //         auto start = std::chrono::high_resolution_clock::now();
-    //         std::vector<std::string> results = resolver.resolve(domain);
-    //         auto end = std::chrono::high_resolution_clock::now();
-            
-    //         auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
-            
-    //         printResults(domain, results);
-    //         std::cout << "Resolution time: " << duration.count() << " microseconds" << std::endl;
-    //     } catch (const std::exception& ex) {
-    //         std::cout << "Exception: " << ex.what() << std::endl;
-    //     }
-    //     std::this_thread::sleep_for(std::chrono::milliseconds(500));
-    // }
 
     std::vector<std::string> multiLevelDomains = {
         "api.github.com",
@@ -147,10 +99,8 @@ int main() {
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
     }
 
-
-    // ==================== TEST 3: Cache Recursive Queries ====================
     std::cout << "\n\n" << std::string(70, '=') << std::endl;
-    std::cout << "TEST 3: Cache Recursive Queries" << std::endl;
+    std::cout << "Cache Recursive Queries" << std::endl;
     std::cout << std::string(70, '=') << std::endl;
     
     std::cout << "\nResolving same domains again (should be from cache)...\n" << std::endl;
@@ -175,79 +125,51 @@ int main() {
 
     printCacheStats(resolver);
 
-    // ==================== TEST 4: Error Handling - Non-existent Domains ====================
     std::cout << "\n\n" << std::string(70, '=') << std::endl;
-    std::cout << "TEST 4: Error Handling - Non-existent/Invalid Domains" << std::endl;
+    std::cout << "ERROR HANDLING - Non-existent/Invalid Domains" << std::endl;
     std::cout << std::string(70, '=') << std::endl;
     
     std::vector<std::string> invalidDomains = {
-        "this-domain-does-not-exist-12345.com",
-        "invalid..domain.com",
-        "nonexistentsubdomain.example.org"
+        "this-domain-12345.com",
+        "doubledot..domain.com",
+        "nonexistent.example.org"
     };
 
     for (const auto& domain : invalidDomains) {
         try {
-            std::cout << "\n[TEST] Attempting to resolve invalid domain: " << domain << std::endl;
+            std::cout << "\n\n Attempting to resolve invalid domain: " << domain << std::endl;
             auto result = resolver.resolveRecursiveDetailed(domain);
             printResolutionResult(domain, result);
             
         } catch (const std::exception& ex) {
-            std::cout << "[ERROR] Exception caught: " << ex.what() << std::endl;
+            std::cout << "Exception caught: " << ex.what() << std::endl;
         }
 
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
     }
 
-    // ==================== TEST 4: Mixed New and Cached ====================
-    // std::cout << "\n" << std::string(60, '=') << std::endl;
-    // std::cout << "TEST 4: Mixed New and Cached Queries" << std::endl;
-    // std::cout << std::string(60, '=') << std::endl;
-
-
-    // std::vector<std::string> mixedDomains = {
-    //     "www.google.com",           // Cached
-    //     "www.wikipedia.org",         // New
-    //     "www.github.com",            // Cached
-    //     "www.amazon.com"             // New
-    // };
-
-    // for (const auto& domain : mixedDomains) {
-    //     try {
-    //         std::vector<std::string> results = resolver.resolve(domain);
-    //         printResults(domain, results);
-    //     } catch (const std::exception& ex) {
-    //         std::cout << "Exception: " << ex.what() << std::endl;
-    //     }
-    //     std::this_thread::sleep_for(std::chrono::milliseconds(500));
-    // }
-
-    // printCacheStats(resolver);
 
     std::cout << "\n" << std::string(70, '=') << std::endl;
-    std::cout << "TEST 5: Cache Overview" << std::endl;
+    std::cout << "CACHE OVERVIEW" << std::endl;
     std::cout << std::string(70, '=') << std::endl;
     
     resolver.printCache();
 
     std::cout << "\n\n" << std::string(70, '=') << std::endl;
-    std::cout << "TEST 6: Performance Comparison - Cached vs Non-cached" << std::endl;
+    std::cout << "PERFORMANCE COMPARISION - Cached vs Non-cached" << std::endl;
     std::cout << std::string(70, '=') << std::endl;
     
     std::string perfTestDomain = "www.google.com";
-    
-    // Clear cache first
+
     resolver.clearCache();
     
-    // First resolution (non-cached)
-    std::cout << "\n[PERF] First resolution (will query DNS)..." << std::endl;
+    std::cout << "\nFirst resolution (will query DNS)..." << std::endl;
     auto start1 = std::chrono::high_resolution_clock::now();
     resolver.resolveRecursive(perfTestDomain);
     auto end1 = std::chrono::high_resolution_clock::now();
     auto time1 = std::chrono::duration_cast<std::chrono::milliseconds>(end1 - start1);
-    
-    // Second resolution (cached)
-    std::cout << "[PERF] Second resolution (from cache)..." << std::endl;
+
+    std::cout << "Second resolution (from cache)..." << std::endl;
     auto start2 = std::chrono::high_resolution_clock::now();
     resolver.resolveRecursive(perfTestDomain);
     auto end2 = std::chrono::high_resolution_clock::now();
@@ -265,53 +187,5 @@ int main() {
     std::cout << "\n✓ Day 4 Testing Complete!\n" << std::endl;
 
     return 0;
-
-    // // ==================== TEST 5: Cache Cleanup ====================
-    // std::cout << "\n\n" << std::string(60, '=') << std::endl;
-    // std::cout << "TEST 5: Cache Cleanup" << std::endl;
-    // std::cout << std::string(60, '=') << std::endl;
-    
-    // std::cout << "\nCleaning up expired entries...\n" << std::endl;
-    // int cleaned = resolver.cleanupCache();
-    // std::cout << "Removed: " << cleaned << " expired entries\n" << std::endl;
-
-    // // ==================== TEST 6: Clear Cache ====================
-    // std::cout << "\n" << std::string(60, '=') << std::endl;
-    // std::cout << "TEST 6: Clear Cache" << std::endl;
-    // std::cout << std::string(60, '=') << std::endl;
-    
-    // resolver.clearCache();
-    // resolver.printCache();
-
-    // printCacheStats(resolver);
-
-    // std::cout << "\n✓ Day 3 Testing Complete!\n" << std::endl;
-
-    // return 0;
-
-    // // Test IPv4-only resolution
-    // std::cout << "\n\n--- Testing IPv4-Only Resolution ---\n" << std::endl;
-    // {
-    //     std::string domain = "www.google.com";
-    //     auto ipv4Results = resolver.resolveIPv4(domain);
-    //     printResults(domain + " (IPv4)", ipv4Results);
-    // }
-
-    // // Test IPv6-only resolution
-    // std::cout << "\n--- Testing IPv6-Only Resolution ---\n" << std::endl;
-    // {
-    //     std::string domain = "www.google.com";
-    //     auto ipv6Results = resolver.resolveIPv6(domain);
-    //     printResults(domain + " (IPv6)", ipv6Results);
-    // }
-
-    // // Test string output
-    // std::cout << "\n--- String Output Format ---\n" << std::endl;
-    // {
-    //     std::string domain = "www.google.com";
-    //     std::string result = resolver.resolveAsString(domain);
-    //     std::cout << "Domain: " << domain << std::endl;
-    //     std::cout << "Result: " << result << std::endl;
-    // }
 
 }

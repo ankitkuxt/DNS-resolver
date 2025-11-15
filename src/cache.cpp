@@ -6,7 +6,7 @@
 namespace dns_resolver {
     DNSCache::DNSCache(size_t maxSize)
         : maxSize(maxSize), hitCount(0), missCount(0) {
-            std::cout << "[CACHE] Initialized with max size: " << maxSize << std::endl;
+            std::cout << "Cache Initialized with max size: " << maxSize << std::endl;
         }
 
         DNSCache::~DNSCache() {
@@ -48,7 +48,7 @@ namespace dns_resolver {
             }
 
             hitCount++;
-            std::cout << "[CACHE] HIT: " <<domain << std::endl;
+            std::cout << "CACHE HIT: " <<domain << std::endl;
             return it->second.ipAddresses;
         }
 
@@ -66,7 +66,7 @@ namespace dns_resolver {
                             entry.expireTime = std::chrono::system_clock::now() + std::chrono::seconds(ttl);
 
                             cacheMap[domain] = entry;
-                            std::cout << "[CACHE] STORED: " << domain << "(TTL: " << ttl    
+                            std::cout << "CACHE STORED: " << domain << "(TTL: " << ttl    
                                     << "s, IPs:" <<ips.size() << ")" << std::endl; 
 
         }
@@ -77,7 +77,7 @@ namespace dns_resolver {
             auto it = cacheMap.find(domain);
             if(it != cacheMap.end()){
                 cacheMap.erase(it);
-                std::cout << "[CACHE] REMOVED: " << domain << std::endl;
+                std::cout << "CACHE REMOVED: " << domain << std::endl;
             }
         }
 
@@ -86,7 +86,7 @@ namespace dns_resolver {
             cacheMap.clear();
             hitCount = 0;
             missCount = 0;
-            std::cout << "[CACHE] cleared all entries" << std::endl;
+            std::cout << "CLEARED ALL CACHE ENTRIES" << std::endl;
         }
 
         int DNSCache::cleanup() {
@@ -105,7 +105,7 @@ namespace dns_resolver {
             }
 
             if(removed > 0){
-                std::cout << "[CACHE] Cleanup: Removed" << removed << "expired entries" << std::endl;
+                std::cout << "CACHE Cleanup: Removed" << removed << "expired entries" << std::endl;
             }
 
             return removed;
@@ -166,7 +166,7 @@ namespace dns_resolver {
     void DNSCache::setMaxSize(size_t newMaxSize) {
         std::lock_guard<std::mutex> lock(cacheMutex);
         maxSize = newMaxSize;
-        std::cout << "[CACHE] Max size changed to: " << maxSize << std::endl;
+        std::cout << "Max size changed to: " << maxSize << std::endl;
     }
 
     bool DNSCache::isExpired(const CacheEntry& entry) const {
@@ -177,7 +177,7 @@ namespace dns_resolver {
     void DNSCache::evictOldest() {
         if (!cacheMap.empty()) {
             auto it = cacheMap.begin();
-            std::cout << "[CACHE] Evicting: " << it->first << " (cache full)" << std::endl;
+            std::cout << "CACHE REMOVAL: " << it->first << " (cache full)" << std::endl;
             cacheMap.erase(it);
         }
     }

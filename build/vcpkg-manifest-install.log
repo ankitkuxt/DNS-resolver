@@ -12,4 +12,4 @@ The package poco is compatible with built-in CMake targets:
     find_package(Poco REQUIRED [COMPONENTS <libs>...])
     target_link_libraries(main PRIVATE Poco::<libs>)
 
-All requested installations completed successfully in: 978 us
+All requested installations completed successfully in: 2.37 ms

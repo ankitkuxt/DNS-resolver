@@ -8,10 +8,10 @@
 namespace dns_resolver {
     enum class QueryType : uint16_t {
         A = 1,
-        NS = 2,
-        CNAME = 5,
-        SOA = 6,
-        MX = 15,
+        // NS = 2,
+        // CNAME = 5,
+        // SOA = 6,
+        // MX = 15,
         AAAA = 28
     };
 
@@ -31,13 +31,6 @@ namespace dns_resolver {
         public:
             QueryHandler();
             ~QueryHandler();
-
-            /**
-     * Query a DNS server for a domain name
-     * @param domain Domain name to resolve (e.g., "www.google.com")
-     * @param dnsServer DNS server IP address (default: 8.8.8.8 - Google DNS)
-     * @return Vector of resolved IP addresses
-     */
 
      std::vector<std::string> queryDNS(const std::string& domain, const std::string& dnsServer = "8.8.8.8");
 

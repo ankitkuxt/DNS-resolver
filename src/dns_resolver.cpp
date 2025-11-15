@@ -5,7 +5,7 @@
 
 namespace dns_resolver {
     DNSResolver::DNSResolver(size_t cacheSize) : queryHandler(), cache(cacheSize), recursiveResolver() {
-        std::cout << "[RESOLVER] Initialized with cache size: " << cacheSize << std::endl;
+        std::cout << "RESOLVER Initialized with cache size: " << cacheSize << std::endl;
     }
 
     DNSResolver::~DNSResolver(){
@@ -13,14 +13,14 @@ namespace dns_resolver {
     }
 
     std::vector<std::string> DNSResolver::resolve(const std::string& domain){
-        std::cout << "[RESOLVER] Resolving: " << domain << std::endl;
+        std::cout << "RESOLVER Resolving: " << domain << std::endl;
 
         if(cache.contains(domain)){
-            std::cout << "[RESOLVER] Found in Cache!" << std::endl;
+            std::cout << "RESOLVER Found in Cache!" << std::endl;
             return cache.get(domain);
         }
 
-        std::cout << "[RESOLVER] Not in Cache, querying DNS Server..." << std::endl;
+        std::cout << "RESOLVER Not in Cache, querying DNS Server..." << std::endl;
 
         std::vector <std::string> results = queryHandler.queryDNS(domain);  
 
@@ -50,24 +50,24 @@ namespace dns_resolver {
 
 
     std::vector<std::string> DNSResolver::resolveIPv4(const std::string& domain){
-        std::cout << "[RESOLVER] Resolving IPv4: " << domain << std::endl;
+        std::cout << "RESOLVER Resolving IPv4: " << domain << std::endl;
         return queryHandler.queryA(domain);
     }
 
     std::vector<std::string> DNSResolver::resolveIPv6(const std::string& domain){
-        std::cout << "[RESOLVER] Resolving IPv6:" << domain << std::endl;
+        std::cout << "RESOLVER Resolving IPv6:" << domain << std::endl;
         return queryHandler.queryAAAA(domain);
     }
 
     std::vector<std::string> DNSResolver::resolveRecursive(const std::string& domain) {
-        std::cout << "\n[RESOLVER] Starting recursive resolution for: " << domain << std::endl;
+        std::cout << "\nRESOLVER Starting recursive resolution for: " << domain << std::endl;
     
         if (cache.contains(domain)) {
-            std::cout << "[RESOLVER] Found in cache!" << std::endl;
+            std::cout << "RESOLVER Found in cache!" << std::endl;
             return cache.get(domain);
         }
 
-        ResolutionResult result = recursiveResolver.resolveRecursive(domain, 1);  // Query type A
+        ResolutionResult result = recursiveResolver.resolveRecursive(domain, 1);  
 
         if (result.successful && !result.addresses.empty()) {
             cache.put(domain, result.addresses, 300);
@@ -77,26 +77,24 @@ namespace dns_resolver {
     }
 
     ResolutionResult DNSResolver::resolveRecursiveDetailed(const std::string& domain) {
-        std::cout << "\n[RESOLVER] Starting detailed recursive resolution for: " << domain << std::endl;
+        std::cout << "\nRESOLVER Starting detailed recursive resolution for: " << domain << std::endl;
         
-        // Check cache first
         if (cache.contains(domain)) {
-            std::cout << "[RESOLVER] Found in cache!" << std::endl;
+            std::cout << "RESOLVER Found in cache!" << std::endl;
             std::vector<std::string> cached = cache.get(domain);
             return {true, cached, ResponseCode::NoError, 0, ""};
         }
         
-        // Perform recursive resolution
         auto start = std::chrono::high_resolution_clock::now();
         ResolutionResult result = recursiveResolver.resolveRecursive(domain, 1);
         auto end = std::chrono::high_resolution_clock::now();
         
         auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
 
-        std::cout << "\n[RESOLUTION] Resolution completed in " << duration.count() << "ms" << std::endl;
-        std::cout << "[RESOLUTION] Success: " << (result.successful ? "Yes" : "No") << std::endl;
-        std::cout << "[RESOLUTION] Hops: " << result.queryCount << std::endl;
-        std::cout << "[RESOLUTION] Addresses found: " << result.addresses.size() << std::endl;
+        std::cout << "\nRESOLUTION Resolution completed in " << duration.count() << "ms" << std::endl;
+        std::cout << "RESOLUTION Success: " << (result.successful ? "Yes" : "No") << std::endl;
+        std::cout << "RESOLUTION Hops: " << result.queryCount << std::endl;
+        std::cout << "RESOLUTION Addresses found: " << result.addresses.size() << std::endl;
 
         if (result.successful && !result.addresses.empty()) {
             cache.put(domain, result.addresses, 300);

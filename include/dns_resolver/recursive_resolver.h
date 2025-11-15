@@ -8,14 +8,14 @@
 
 namespace dns_resolver {
     static const std::vector<std::string> ROOT_NAMESERVERS = {
-        "198.41.0.4",           // a.root-servers.net
-        "199.9.14.201",         // b.root-servers.net
-        "192.33.4.12",          // c.root-servers.net
-        "199.7.91.13",          // d.root-servers.net
-        "192.203.230.10",       // e.root-servers.net
-        "198.97.190.53",        // f.root-servers.net
-        "192.112.36.4",         // g.root-servers.net
-        "198.19.249.2"          // i.root-servers.net
+        "198.41.0.4",           
+        "199.9.14.201",         
+        "192.33.4.12",          
+        "199.7.91.13",          
+        "192.203.230.10",       
+        "198.97.190.53",        
+        "192.112.36.4",         
+        "198.19.249.2"          
     };
 
     enum class ResponseCode : uint8_t {
